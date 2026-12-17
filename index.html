@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scent Vibe — Гід по парфумах від Поліни</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card: #1a1a22;
+      --text: #f3f1ed;
+      --muted: #b0a9a0;
+      --accent: #d4a373;
+      --accent-dark: #b5835a;
+      --border: #2c2c38;
+    }
+    body.light {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #6b635b;
+      --accent: #a47148;
+      --accent-dark: #8c5e3a;
+      --border: #e5ddd5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px 20px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0; border-bottom: 1px solid var(--border);
+    }
+    .logo { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+    .theme-btn {
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 999px; cursor: pointer; font-size: 0.9rem;
+    }
+    .hero { text-align: center; padding: 56px 0 40px; }
+    .hero h1 { font-size: 2.3rem; margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 24px; }
+    .cta-btn {
+      background: var(--accent); color: #fff; border: none;
+      padding: 12px 24px; border-radius: 999px; font-size: 1rem;
+      font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .cta-btn:hover { background: var(--accent-dark); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px; margin: 32px 0;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h3 { margin-bottom: 6px; color: var(--accent); }
+    .card .brand { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .picker {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px; text-align: center; margin: 32px 0;
+    }
+    #result {
+      margin-top: 18px; font-size: 1.1rem; font-weight: 500;
+      color: var(--accent); min-height: 28px;
+    }
+    footer {
+      text-align: center; padding: 28px 0 12px; margin-top: 40px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">✨ Scent Vibe</div>
+      <button class="theme-btn" id="themeToggle">☀️ Світла тема</button>
+    </header>
+
+    <section class="hero">
+      <h1>Твій аромат під настрій</h1>
+      <p>Невеликий інтерактивний гід по улюблених композиціях: від нішевої гурманіки до свіжої класики та вечірніх акцентів.</p>
+      <button class="cta-btn" onclick="pickScent()">Підібрати аромат на сьогодні</button>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Stay Glazed</h3>
+        <div class="brand">The House of Oud</div>
+        <p>Яскравий, соковитий та нестандартний. Манго, полуниця та пряні ноти роблять його ідеальним для моментів, коли хочеться виділятися.</p>
+        <div class="tags"><span class="tag">Ніша</span><span class="tag">Фруктовий</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Bright Crystal</h3>
+        <div class="brand">Versace</div>
+        <p>Легкий, свіжий і чистий аромат із нотами граната та півонії. Класика на кожен день, яка не перевантажує.</p>
+        <div class="tags"><span class="tag">Люкс</span><span class="tag">Свіжий</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Good Girl</h3>
+        <div class="brand">Carolina Herrera</div>
+        <p>Сміливе поєднання кави, мигдалю та білих квітів. Варіант для вечора, коли потрібен шлейф і впевненість.</p>
+        <div class="tags"><span class="tag">Вечірній</span><span class="tag">Солодкий</span></div>
+      </div>
+    </section>
+
+    <section class="picker">
+      <h2>Не знаєш, що обрати?</h2>
+      <p>Тисни кнопку — система запропонує варіант під настрій.</p>
+      <br>
+      <button class="cta-btn" onclick="pickScent()">Випадкова рекомендація</button>
+      <div id="result"></div>
+    </section>
+
+    <footer>
+      Створено: Поліна Лисак, 2026
+    </footer>
+  </div>
+
+  <script>
+    const scents = [
+      "Stay Glazed — коли хочеться яскравого настрою та уваги ✨",
+      "Bright Crystal — для легкого, чистого та спокійного дня 🤍",
+      "Good Girl — ідеально під вечірній образ і впевненість 🌙"
+    ];
+
+    function pickScent() {
+      const random = scents[Math.floor(Math.random() * scents.length)];
+      document.getElementById("result").textContent = random;
+    }
+
+    const btn = document.getElementById("themeToggle");
+    btn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      btn.textContent = document.body.classList.contains("light")
+        ? "🌙 Темна тема"
+        : "☀️ Світла тема";
+    });
+  </script>
+</body>
+</html>
